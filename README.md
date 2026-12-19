@@ -80,7 +80,7 @@ With pythermalcomfort 3.0 or later, `from pythermalcomfort.models import pmv_ppd
 
 ### Heatmaps (Task 2)
 
-- Sensor coordinates, as defined in the notebook (`room_width = 13.8`, `room_length = 124.8`) [TODO: confirm units and room dimensions]:
+- Sensor coordinates, as defined in the notebook (`room_width = 13.8`, `room_length = 124.8`):
 
   | Logger ID | x | y |
   | --- | --- | --- |
