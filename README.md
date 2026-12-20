@@ -17,8 +17,9 @@ The materials are provided as they were used in class.
 | `CA3-P2_Worksheet_Marking_Rubric.pdf` | Scoring criteria for the recognition-oriented and written discussion items | Marking |
 | `Survey.pdf` | Post-task survey instrument with full response options | After the worksheet (optional) |
 | `Example_Material.ipynb` | The demonstration notebook executed with the CA3-P2 Demo Table 1 parameters, showing the expected outputs of each task | Reference for instructors |
+| `Discussion_Response_Examples.pdf` | Anonymised student responses to the three written discussion items (1.2, 2.2, 5.2) at each awarded rubric band, with the rationale for each band and a summary of common patterns and misconceptions | Reference for marking |
 
-Not included: student submissions, marks, survey responses (these are covered by the ethics approval, MUHREC Project ID 42113), the raw sensor data, the occupant and clothing images, and the instructional videos. The raw sensor data are available from the authors on reasonable request. Image outputs in Tasks 3 and 4 have been cleared from `Example_Material.ipynb`; the posture labels produced in Task 3 are retained.
+Not included: student submissions, marks and survey responses (these are covered by the ethics approval, MUHREC Project ID 42113; the only student work included is the set of anonymised discussion responses in `Discussion_Response_Examples.pdf`), the raw sensor data, the occupant and clothing images, and the instructional videos. The raw sensor data are available from the authors on reasonable request. Image outputs in Tasks 3 and 4 have been cleared from `Example_Material.ipynb`; the posture labels produced in Task 3 are retained.
 
 ## Activity structure
 
