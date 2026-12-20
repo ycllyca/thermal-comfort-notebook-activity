@@ -14,7 +14,7 @@ The materials are provided as they were used in class.
 | `Student_Material.ipynb` | Assessment notebook (distributed to students as `Assessment_python_colab.ipynb`) | Week 2 assessed class |
 | `CA3-P2_Table_1_Groups_A-E.pdf` | Input parameters for the assessment notebook, one page per group (A–E) | Week 2 |
 | `CA3Part2_Worksheet.pdf` | Worksheet with the five assessment questions (eight sub-items) | Week 2 |
-| `CA3-P2_Worksheet_Marking_Rubric.pdf` | Scoring criteria for the recognition-oriented and written discussion items | Marking |
+| `CA3-P2_Worksheet_Marking_Rubric.pdf` | Scoring criteria for the closed-response and written discussion items | Marking |
 | `Survey.pdf` | Post-task survey instrument with full response options | After the worksheet (optional) |
 | `Example_Material.ipynb` | The demonstration notebook executed with the CA3-P2 Demo Table 1 parameters, showing the expected outputs of each task | Reference for instructors |
 | `Discussion_Response_Examples.pdf` | Anonymised student responses to the three written discussion items (1.2, 2.2, 5.2) at each awarded rubric band, with the rationale for each band and a summary of common patterns and misconceptions | Reference for marking |
@@ -25,11 +25,11 @@ Not included: student submissions, marks and survey responses (these are covered
 
 | Task | Notebook output | Worksheet item(s) |
 | --- | --- | --- |
-| 1. Temporal analysis | Summary table and time-series plots of air velocity, air temperature and relative humidity for one sensor over one hour | 1.1 (recognition), 1.2 (discussion) |
-| 2. Spatial analysis | Heatmaps of the same three variables across the room at one timestamp | 2.1 (recognition), 2.2 (discussion) |
-| 3. Posture | MoveNet keypoints and a sitting/standing label for two occupant images | 3 (judgement of model output) |
-| 4. Clothing | Two pre-generated clothing-detection images | 4 (judgement of model output) |
-| 5. PMV | PMV time series for a standing and a seated occupant | 5.1 (recognition), 5.2 (discussion) |
+| 1. Temporal analysis | Summary table and time-series plots of air velocity, air temperature and relative humidity for one sensor over one hour | 1.1 (closed-response), 1.2 (discussion) |
+| 2. Spatial analysis | Heatmaps of the same three variables across the room at one timestamp | 2.1 (closed-response), 2.2 (discussion) |
+| 3. Posture | MoveNet keypoints and a sitting/standing label for two occupant images | 3 (closed-response; judgement of model output) |
+| 4. Clothing | Two pre-generated clothing-detection images | 4 (closed-response; judgement of model output) |
+| 5. PMV | PMV time series for a standing and a seated occupant | 5.1 (closed-response), 5.2 (discussion) |
 
 In each task, students edit only the marked parameters (time window, sensor ID, timestamp or image path) using the values in their input table. All other code is pre-configured.
 
@@ -81,7 +81,7 @@ With pythermalcomfort 3.0 or later, `from pythermalcomfort.models import pmv_ppd
 
 ### Heatmaps (Task 2)
 
-- Sensor coordinates, as defined in the notebook (`room_width = 13.8`, `room_length = 124.8`):
+- Sensor coordinates used for plotting, as defined in the notebook (`room_width = 13.8`, `room_length = 124.8`, in plot units):
 
   | Logger ID | x | y |
   | --- | --- | --- |
@@ -92,8 +92,8 @@ With pythermalcomfort 3.0 or later, `from pythermalcomfort.models import pmv_ppd
   | 21629456 | 13.8 | 62.4 |
   | 21629457 | 13.8 | 124.8 |
 
-- The six loggers are placed along the two long sides of the room. Values are interpolated onto a 100 × 100 grid with `scipy.interpolate.griddata(..., method='linear')` using the six readings at the selected timestamp, and drawn with `matplotlib.contourf` using the `coolwarm` colour map (red = higher values).
-- Because the loggers sit at the corners and the midpoints of the long sides, the interpolation covers the whole rectangle without extrapolation. All values away from the two long sides, including the centre of the room, are interpolated rather than measured.
+- The six loggers were placed along the two long sides of the room, three on each side. Their actual positions are shown on the floor plan in the heatmap outputs of `Example_Material.ipynb`. For plotting, the readings on each side are assigned to the two ends and the midpoint of that side, so the heatmaps show relative spatial patterns rather than an exact spatial distribution. Values are interpolated onto a 100 × 100 grid with `scipy.interpolate.griddata(..., method='linear')` using the six readings at the selected timestamp, and drawn with `matplotlib.contourf` using the `coolwarm` colour map (red = higher values).
+- Because the plotting coordinates lie at the corners and the midpoints of the long sides, the interpolation covers the whole rectangle without extrapolation. All values away from the two long sides, including the centre of the room, are interpolated rather than measured.
 
 ### Posture detection (Task 3)
 
