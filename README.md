@@ -18,8 +18,9 @@ The materials are provided as they were used in class.
 | `Survey.pdf` | Post-task survey instrument with full response options | After the worksheet (optional) |
 | `Example_Material.ipynb` | The demonstration notebook executed with the CA3-P2 Demo Table 1 parameters, showing the expected outputs of each task | Reference for instructors |
 | `Discussion_Response_Examples.pdf` | Anonymised student responses to the three written discussion items (1.2, 2.2, 5.2) at each awarded rubric band, with the rationale for each band and a summary of common patterns and misconceptions | Reference for marking |
+| `sample_data/` | Minimal example dataset: excerpts of the six sensor files, the floor plan and three Unsplash-licensed images, with instructions in `sample_data/README.md` | Running the notebooks independently |
 
-Not included: student submissions, marks and survey responses (these are covered by the ethics approval, MUHREC Project ID 42113; the only student work included is the set of anonymised discussion responses in `Discussion_Response_Examples.pdf`), the raw sensor data, the occupant and clothing images, and the instructional videos. The raw sensor data are available from the authors on reasonable request. Image outputs in Tasks 3 and 4 have been cleared from `Example_Material.ipynb`; the posture labels produced in Task 3 are retained.
+Not included: student submissions, marks and survey responses (these are covered by the ethics approval, MUHREC Project ID 42113; the only student work included is the set of anonymised discussion responses in `Discussion_Response_Examples.pdf`), the full raw sensor record, the occupant and clothing images used in class, and the instructional videos. A minimal example dataset is provided instead in `sample_data/` (see below); the full sensor record is available from the authors on reasonable request. Image outputs in Tasks 3 and 4 have been cleared from `Example_Material.ipynb`; the posture labels produced in Task 3 are retained.
 
 ## Activity structure
 
@@ -43,7 +44,11 @@ The notebooks were written for Google Colab and read data from a course Google S
 /content/drive/Shareddrives/_Study Camp/HOBO/img/         # occupant and clothing images
 ```
 
-These paths are internal to the course and will not resolve elsewhere. To run the notebooks with your own data, change `folder_path`, `floorplan_path` and the image paths, and update `sensor_positions`, `room_width` and `room_length` in Task 2.
+These paths are internal to the course and will not resolve elsewhere.
+
+**Sample data.** The `sample_data/` folder contains a minimal dataset for running the notebooks independently: excerpts of the six sensor files covering the time windows in all input tables, the floor plan, and three Unsplash-licensed images (seated, standing and clothing). `sample_data/README.md` lists the paths to change and the sources and licences of the images. The pre-generated clothing-detection images used in the assessment are not included.
+
+To run the notebooks with your own data, change `folder_path`, `floorplan_path` and the image paths, and update `sensor_positions`, `room_width` and `room_length` in Task 2.
 
 Expected input format: one CSV file per logger, with the logger ID as the first word of the file name, and the columns `Date-Time (AEST)` (format `%m/%d/%Y %H:%M:%S`), `Air Velocity (ms)`, `Temperature (°C)`, `RH (%)` and `Light (lux)`.
 
